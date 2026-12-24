@@ -1,0 +1,418 @@
+{
+  "note": "Model results on held-out orders from 1 Jan 2017 onward (train: before 2017). Estimates from a model, not live operational predictions. The year selector does not apply to this page.",
+  "best": "XGBoost",
+  "k": {
+    "test_n": 23989,
+    "acc": 0.7173704614615032,
+    "auc": 0.7685159803614666,
+    "prec": 0.8462967008957832,
+    "rec": 0.5904725609756097,
+    "f1": 0.6956092304929514
+  },
+  "cmp": [
+    [
+      "Majority class (baseline)",
+      0.5
+    ],
+    [
+      "Shipping-mode rule (baseline)",
+      0.727621
+    ],
+    [
+      "Logistic Regression",
+      0.745245
+    ],
+    [
+      "Random Forest",
+      0.767469
+    ],
+    [
+      "XGBoost",
+      0.768516
+    ]
+  ],
+  "cm": [
+    [
+      9462,
+      1407
+    ],
+    [
+      5373,
+      7747
+    ]
+  ],
+  "fi": [
+    [
+      "shipping mode",
+      0.1941
+    ],
+    [
+      "hour",
+      0.0463
+    ],
+    [
+      "payment type",
+      0.009
+    ],
+    [
+      "scheduled days",
+      0.0016
+    ],
+    [
+      "net sales",
+      0.0011
+    ],
+    [
+      "quantity",
+      0.0011
+    ],
+    [
+      "market",
+      0.001
+    ],
+    [
+      "dow",
+      0.0002
+    ]
+  ],
+  "bymode": [
+    [
+      "First Class \u00b7 actual 95%",
+      0.9523
+    ],
+    [
+      "Same Day \u00b7 actual 50%",
+      0.5066
+    ],
+    [
+      "Second Class \u00b7 actual 76%",
+      0.7689
+    ],
+    [
+      "Standard Class \u00b7 actual 38%",
+      0.3889
+    ]
+  ],
+  "bymkt": [
+    [
+      "Africa \u00b7 actual 50%",
+      0.5299
+    ],
+    [
+      "Europe \u00b7 actual 55%",
+      0.5564
+    ],
+    [
+      "LATAM \u00b7 actual 54%",
+      0.5477
+    ],
+    [
+      "Pacific Asia \u00b7 actual 56%",
+      0.5666
+    ],
+    [
+      "USCA \u00b7 actual 44%",
+      0.4166
+    ]
+  ],
+  "seg": [
+    [
+      "First Class \u00b7 from 12:00 \u00b7 actual 95%",
+      0.9531
+    ],
+    [
+      "First Class \u00b7 before 12:00 \u00b7 actual 94%",
+      0.9515
+    ],
+    [
+      "Same Day \u00b7 from 12:00 \u00b7 actual 94%",
+      0.9313
+    ],
+    [
+      "Second Class \u00b7 before 12:00 \u00b7 actual 77%",
+      0.7695
+    ],
+    [
+      "Second Class \u00b7 from 12:00 \u00b7 actual 76%",
+      0.7683
+    ],
+    [
+      "Standard Class \u00b7 from 12:00 \u00b7 actual 38%",
+      0.3917
+    ],
+    [
+      "Standard Class \u00b7 before 12:00 \u00b7 actual 38%",
+      0.3861
+    ],
+    [
+      "Same Day \u00b7 before 12:00 \u00b7 actual 0%",
+      0.0322
+    ]
+  ],
+  "finding": {
+    "same_day_before_noon_late": 0.0,
+    "same_day_before_noon_orders": 1844,
+    "same_day_from_noon_late": 0.9543,
+    "same_day_from_noon_orders": 1727
+  },
+  "metrics": {
+    "Majority class (baseline)": {
+      "accuracy": 0.5469,
+      "precision": 0.5469,
+      "recall": 1.0,
+      "f1": 0.7071,
+      "roc_auc": 0.5,
+      "tn": 0,
+      "fp": 10869,
+      "fn": 0,
+      "tp": 13120
+    },
+    "Shipping-mode rule (baseline)": {
+      "accuracy": 0.6927,
+      "precision": 0.8454,
+      "recall": 0.5361,
+      "f1": 0.6561,
+      "roc_auc": 0.7276,
+      "tn": 9583,
+      "fp": 1286,
+      "fn": 6087,
+      "tp": 7033
+    },
+    "Logistic Regression": {
+      "accuracy": 0.7014,
+      "precision": 0.8434,
+      "recall": 0.5575,
+      "f1": 0.6713,
+      "roc_auc": 0.7452,
+      "tn": 9511,
+      "fp": 1358,
+      "fn": 5806,
+      "tp": 7314
+    },
+    "Random Forest": {
+      "accuracy": 0.7182,
+      "precision": 0.8527,
+      "recall": 0.5861,
+      "f1": 0.6947,
+      "roc_auc": 0.7675,
+      "tn": 9541,
+      "fp": 1328,
+      "fn": 5431,
+      "tp": 7689
+    },
+    "XGBoost": {
+      "accuracy": 0.7174,
+      "precision": 0.8463,
+      "recall": 0.5905,
+      "f1": 0.6956,
+      "roc_auc": 0.7685,
+      "tn": 9462,
+      "fp": 1407,
+      "fn": 5373,
+      "tp": 7747
+    }
+  },
+  "val_auc": {
+    "Majority class (baseline)": 0.5,
+    "Shipping-mode rule (baseline)": 0.7284,
+    "Logistic Regression": 0.7498,
+    "Random Forest": 0.7756,
+    "XGBoost": 0.7788
+  },
+  "split": {
+    "train_orders": 41763,
+    "test_orders": 23989,
+    "train_late": 0.549,
+    "test_late": 0.5469,
+    "test_pred_late": 0.3816,
+    "jan_sep_2017": {
+      "accuracy": 0.7164,
+      "precision": 0.8452,
+      "recall": 0.5864,
+      "f1": 0.6924,
+      "roc_auc": 0.7634
+    },
+    "oct_2017_on": {
+      "accuracy": 0.7191,
+      "precision": 0.8482,
+      "recall": 0.5979,
+      "f1": 0.7014,
+      "roc_auc": 0.7765
+    },
+    "n_oct_on": 8403
+  },
+  "lookup": {
+    "First Class|Europe|before 12:00": [
+      0.96,
+      0.938,
+      722
+    ],
+    "First Class|Europe|from 12:00": [
+      0.957,
+      0.959,
+      651
+    ],
+    "First Class|LATAM|before 12:00": [
+      0.946,
+      0.948,
+      693
+    ],
+    "First Class|LATAM|from 12:00": [
+      0.949,
+      0.944,
+      645
+    ],
+    "First Class|Pacific Asia|before 12:00": [
+      0.948,
+      0.952,
+      456
+    ],
+    "First Class|Pacific Asia|from 12:00": [
+      0.953,
+      0.953,
+      443
+    ],
+    "Same Day|Europe|before 12:00": [
+      0.032,
+      0.0,
+      229
+    ],
+    "Same Day|Europe|from 12:00": [
+      0.931,
+      0.948,
+      267
+    ],
+    "Same Day|LATAM|before 12:00": [
+      0.031,
+      0.0,
+      224
+    ],
+    "Same Day|LATAM|from 12:00": [
+      0.93,
+      0.932,
+      235
+    ],
+    "Same Day|Pacific Asia|before 12:00": [
+      0.034,
+      0.0,
+      156
+    ],
+    "Same Day|Pacific Asia|from 12:00": [
+      0.935,
+      0.951,
+      184
+    ],
+    "Second Class|Africa|before 12:00": [
+      0.783,
+      0.703,
+      37
+    ],
+    "Second Class|Africa|from 12:00": [
+      0.767,
+      0.762,
+      42
+    ],
+    "Second Class|Europe|before 12:00": [
+      0.768,
+      0.771,
+      866
+    ],
+    "Second Class|Europe|from 12:00": [
+      0.769,
+      0.761,
+      884
+    ],
+    "Second Class|LATAM|before 12:00": [
+      0.763,
+      0.752,
+      793
+    ],
+    "Second Class|LATAM|from 12:00": [
+      0.762,
+      0.762,
+      842
+    ],
+    "Second Class|Pacific Asia|before 12:00": [
+      0.779,
+      0.785,
+      608
+    ],
+    "Second Class|Pacific Asia|from 12:00": [
+      0.777,
+      0.767,
+      580
+    ],
+    "Standard Class|Africa|before 12:00": [
+      0.388,
+      0.395,
+      147
+    ],
+    "Standard Class|Africa|from 12:00": [
+      0.397,
+      0.342,
+      114
+    ],
+    "Standard Class|Europe|before 12:00": [
+      0.384,
+      0.374,
+      2651
+    ],
+    "Standard Class|Europe|from 12:00": [
+      0.391,
+      0.382,
+      2702
+    ],
+    "Standard Class|LATAM|before 12:00": [
+      0.379,
+      0.375,
+      2573
+    ],
+    "Standard Class|LATAM|from 12:00": [
+      0.383,
+      0.375,
+      2578
+    ],
+    "Standard Class|Pacific Asia|before 12:00": [
+      0.401,
+      0.382,
+      1778
+    ],
+    "Standard Class|Pacific Asia|from 12:00": [
+      0.405,
+      0.388,
+      1779
+    ]
+  },
+  "bands": {
+    "Low": {
+      "orders": 3871,
+      "actual_late": 0.2948
+    },
+    "Medium": {
+      "orders": 11227,
+      "actual_late": 0.3894
+    },
+    "High": {
+      "orders": 8891,
+      "actual_late": 0.8556
+    }
+  },
+  "features": [
+    "shipping_mode",
+    "market",
+    "region",
+    "country",
+    "payment_type",
+    "segment",
+    "main_department",
+    "scheduled_days",
+    "n_items",
+    "quantity",
+    "net_sales",
+    "avg_discount_rate",
+    "n_departments",
+    "month",
+    "dow",
+    "hour"
+  ]
+}

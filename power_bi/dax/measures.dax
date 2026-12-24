@@ -1,0 +1,193 @@
+// LOGISTICS 360 - DAX library. Paste each measure into Modeling > New measure while the '_Measures' table is selected.
+// Calculated columns belong on DimCustomer (Table tools > New column).
+
+// ===== 1 Core Sales =====
+
+Total Orders =
+DISTINCTCOUNT ( FactOrderItems[Order ID] )
+
+Total Order Items =
+COUNTROWS ( FactOrderItems )
+
+Gross Sales =
+SUM ( FactOrderItems[Gross Sales] )
+
+Net Sales =
+SUM ( FactOrderItems[Net Sales] )
+
+Total Discount =
+SUM ( FactOrderItems[Discount Amount] )
+
+Total Quantity =
+SUM ( FactOrderItems[Quantity] )
+
+Total Benefit =
+SUM ( FactOrderItems[Benefit] )
+
+Unique Customers =
+DISTINCTCOUNT ( FactOrderItems[Customer ID] )
+
+Number of Products =
+DISTINCTCOUNT ( FactOrderItems[Product ID] )
+
+Average Order Value =
+DIVIDE ( [Net Sales], [Total Orders] )
+
+Avg Items per Order =
+DIVIDE ( [Total Order Items], [Total Orders] )
+
+Avg Discount Rate =
+AVERAGE ( FactOrderItems[Discount Rate] )
+
+Discount % of Gross Sales =
+DIVIDE ( [Total Discount], [Gross Sales] )
+
+Benefit per Order =
+DIVIDE ( [Total Benefit], [Total Orders] )
+
+Benefit to Net Sales Ratio =
+DIVIDE ( [Total Benefit], [Net Sales] )
+
+Loss-Making Items =
+CALCULATE ( COUNTROWS ( FactOrderItems ), FactOrderItems[Benefit] < 0 )
+
+Loss-Making Item % =
+DIVIDE ( [Loss-Making Items], [Total Order Items] )
+
+// ===== 2 Delivery & Risk =====
+
+Late Risk Orders =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrderItems[Order ID] ),
+    FactOrderItems[Late Delivery Risk] = 1
+)
+
+Late Risk % =
+DIVIDE ( [Late Risk Orders], [Total Orders] )
+
+Not Late-Risk Orders =
+[Total Orders] - [Late Risk Orders]
+
+Late Risk % (excl. Canceled Shipping) =
+VAR _eligible =
+    CALCULATE ( [Total Orders], DimStatus[Delivery Status] <> "Shipping canceled" )
+RETURN
+    DIVIDE ( [Late Risk Orders], _eligible )
+
+Avg Shipping Days (Actual) =
+AVERAGEX (
+    VALUES ( FactOrderItems[Order ID] ),
+    CALCULATE ( MAX ( FactOrderItems[Shipping Days Actual] ) )
+)
+
+Avg Scheduled Days =
+AVERAGEX (
+    VALUES ( FactOrderItems[Order ID] ),
+    CALCULATE ( MAX ( FactOrderItems[Shipping Days Scheduled] ) )
+)
+
+Avg Delay Days =
+AVERAGEX (
+    VALUES ( FactOrderItems[Order ID] ),
+    CALCULATE ( MAX ( FactOrderItems[Shipping Delay Days] ) )
+)
+
+Orders Shipped =
+CALCULATE (
+    DISTINCTCOUNT ( FactOrderItems[Order ID] ),
+    USERELATIONSHIP ( FactOrderItems[Ship Date Key], DimDate[Date Key] )
+)
+
+// ===== 3 Customers =====
+
+Avg Orders per Customer =
+DIVIDE ( [Total Orders], [Unique Customers] )
+
+Customer Lifetime Orders =
+CALCULATE ( DISTINCTCOUNT ( FactOrderItems[Order ID] ) )
+
+Order Frequency Band =
+SWITCH (
+    TRUE (),
+    DimCustomer[Customer Lifetime Orders] = 1, "1 order",
+    DimCustomer[Customer Lifetime Orders] <= 3, "2-3 orders",
+    DimCustomer[Customer Lifetime Orders] <= 5, "4-5 orders",
+    DimCustomer[Customer Lifetime Orders] <= 10, "6-10 orders",
+    "11+ orders"
+)
+
+Order Frequency Band Sort =
+SWITCH (
+    TRUE (),
+    DimCustomer[Customer Lifetime Orders] = 1, 1,
+    DimCustomer[Customer Lifetime Orders] <= 3, 2,
+    DimCustomer[Customer Lifetime Orders] <= 5, 3,
+    DimCustomer[Customer Lifetime Orders] <= 10, 4,
+    5
+)
+
+// ===== 4 Time Intelligence =====
+
+Net Sales Previous Month =
+CALCULATE ( [Net Sales], DATEADD ( DimDate[Date], -1, MONTH ) )
+
+Net Sales MoM Growth % =
+VAR _prev = [Net Sales Previous Month]
+RETURN
+    DIVIDE ( [Net Sales] - _prev, _prev )
+
+Net Sales Previous Year =
+CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Net Sales YoY Growth % =
+VAR _prev = [Net Sales Previous Year]
+RETURN
+    DIVIDE ( [Net Sales] - _prev, _prev )
+
+Data Structure Note =
+IF (
+    MAX ( FactOrderItems[Order Date Key] ) > 20170930,
+    "Note: from Oct 2017 the source data holds single-item orders only, so sales totals are not comparable with earlier months.",
+    BLANK ()
+)
+
+// ===== 5 Contribution & Ranking =====
+
+Net Sales Contribution % =
+DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], ALLSELECTED () ) )
+
+Orders Contribution % =
+DIVIDE ( [Total Orders], CALCULATE ( [Total Orders], ALLSELECTED () ) )
+
+Top Market =
+CONCATENATEX (
+    TOPN ( 1, ALLSELECTED ( DimGeography[Market] ), [Net Sales], DESC ),
+    DimGeography[Market], ", "
+)
+
+Top Region =
+CONCATENATEX (
+    TOPN ( 1, ALLSELECTED ( DimGeography[Region] ), [Net Sales], DESC ),
+    DimGeography[Region], ", "
+)
+
+Top Country =
+CONCATENATEX (
+    TOPN ( 1, ALLSELECTED ( DimGeography[Country] ), [Net Sales], DESC ),
+    DimGeography[Country], ", "
+)
+
+Top Product =
+CONCATENATEX (
+    TOPN ( 1, ALLSELECTED ( DimProduct[Product] ), [Net Sales], DESC ),
+    DimProduct[Product], ", "
+)
+
+Top Product Sales =
+MAXX ( ALLSELECTED ( DimProduct[Product] ), [Net Sales] )
+
+Top Region Sales =
+MAXX ( ALLSELECTED ( DimGeography[Region] ), [Net Sales] )
+
+Product Sales Rank =
+RANKX ( ALLSELECTED ( DimProduct[Product] ), [Net Sales], , DESC, DENSE )

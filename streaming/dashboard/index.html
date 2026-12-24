@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Logistics 360 Live</title>
+<style>
+:root{color-scheme:light dark}body{font:14px system-ui;max-width:900px;margin:auto;padding:16px}
+button{font:inherit;padding:6px 10px;cursor:pointer}.on{background:#2563eb;color:#fff}
+.k{display:inline-block;border:1px solid #8886;border-radius:8px;padding:8px 14px;margin:8px 8px 0 0}.k b{display:block;font-size:20px}
+.b{display:grid;grid-template-columns:160px 1fr 150px;gap:8px;padding:3px 0;cursor:pointer}.b i{display:block;height:16px;background:#2563eb}.b:hover{background:#8882}
+.note{border-left:4px solid #f59e0b;padding:8px 12px;margin:10px 0;background:#f59e0b22}svg{width:100%;height:120px}
+</style>
+<h2>Logistics 360: live analysis</h2><p><a href="/diagnostic">Open advanced diagnostic explorer →</a></p><div id="tabs"></div><p id="path"></p><div id="kpi"></div><div id="view"></div><small id="time"></small>
+<script>
+const TABS=["Descriptive","Diagnostic","Predictive","Prescriptive"];
+let tab=0,path=[],D,pick="Market",busy=0,month=null,W=null;
+const $=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+"%",num=x=>Math.round(x).toLocaleString();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const free=()=>Object.keys(D.dims).filter(d=>!path.some(p=>p[0]==d));
+// Biggest driver: group with the most late items above what the current average would give
+function driver(){const avg=D.total.late/D.total.items;let best;
+ for(const d of free())for(const r of D.dims[d]){const x=r.late-r.items*avg;if(r.items>=20&&(!best||x>best.x))best={d,r,x}}
+ return best&&best.x>Math.max(5,.02*D.total.late)?best:null}
+function bars(d,val,label){const rows=[...D.dims[d]].sort((a,b)=>val(b)-val(a)).slice(0,12),max=Math.max(...rows.map(val))||1;
+ return rows.map(r=>`<div class="b" data-d="${esc(d)}" data-v="${esc(r.name)}"><span>${esc(r.name)}</span><span><i style="width:${100*val(r)/max}%"></i></span><span>${label(r)}</span></div>`).join("")}
+function prescribe(){const m={};D.days.forEach(x=>(m[x.mode]??=[]).push(x));
+ return Object.entries(m).map(([mode,a])=>{const n=a.reduce((s,x)=>s+x.items,0),sched=a[0].sched,late=p=>a.filter(x=>x.days>p).reduce((s,x)=>s+x.items,0)/n;
+  let p=sched;while(late(p)>.2)p++;
+  return `<div class="note"><b>${esc(mode)}</b>: promise is ${sched} day(s), ${pct(late(sched))} late. `+
+  (p>sched?`Either speed up dispatch and carriers to meet it, or promise ${p} days: the late share would be ${pct(late(p))} (changes the promise, not the delivery speed).`:`Within the 20% target. Keep monitoring.`)+`</div>`}).join("")}
+const signed=x=>(x<0?"−":"+")+num(Math.abs(x));
+function months(){const m=[...D.month].sort((a,b)=>a.name.localeCompare(b.name)),max=Math.max(...m.map(r=>r.sales))||1;
+ return "<p>Click a month to see why it changed. Red means lower than the month before.</p>"+m.map((r,i)=>`<div class="b" data-m="${r.name}"><span>${r.name==month?"▶ ":""}${r.name}</span><span><i style="width:${100*r.sales/max}%;background:${i&&r.sales<m[i-1].sales?"#dc2626":"#2563eb"}"></i></span><span>${num(r.sales)}</span></div>`).join("")}
+function explain(){if(!month||!W||W.month!=month)return"";const a=W.total.before,b=W.total.now;
+ if(!a||!b)return`<div class="note">No data for ${!a?W.prev:W.month}, so there is nothing to compare.</div>`;
+ const ch=b.sales-a.sales,ia=a.items/a.orders,ib=b.items/b.orders,pa=a.sales/a.items,pb=b.sales/b.items;
+ const parts=[["Number of orders",(b.orders-a.orders)*ia*pa,num(a.orders),num(b.orders)],["Items in each order",b.orders*(ib-ia)*pa,ia.toFixed(2),ib.toFixed(2)],["Money per item",b.orders*ib*(pb-pa),pa.toFixed(2),pb.toFixed(2)]];
+ const main=[...parts].sort((x,y)=>ch<0?x[1]-y[1]:y[1]-x[1])[0];
+ let h=`<h3>Sales ${ch<0?"fell":"rose"} by ${num(Math.abs(ch))} (${pct(Math.abs(ch/a.sales))}) from ${W.prev} to ${W.month}</h3><div class="note">Main reason: <b>${main[0].toLowerCase()}</b> went from ${main[2]} to ${main[3]}.`;
+ if(W.month>="2017-10")h+=`<br><b>Data warning:</b> from October 2017 this dataset has only one item per order, so these months are not comparable with earlier ones.`;
+ h+=`</div>`+parts.map(p=>`<div>${p[0]}: ${p[2]} → ${p[3]}, effect on sales <b>${signed(p[1])}</b></div>`).join("");
+ h+=`<div>Discount rate: ${pct(a.discount/a.gross)} → ${pct(b.discount/b.gross)}</div><h3>Where the change happened</h3>`;
+ for(const [d,g] of Object.entries(W.groups)){const top=Object.entries(g).map(([name,v])=>[name,(v.now||0)-(v.before||0)]).sort((x,y)=>ch<0?x[1]-y[1]:y[1]-x[1]).slice(0,3).filter(x=>ch<0?x[1]<0:x[1]>0);
+  if(top.length)h+=`<p><b>${d}:</b> `+top.map(x=>d=="Product"?`${esc(x[0])} (${signed(x[1])})`:`<button data-d="${esc(d)}" data-v="${esc(x[0])}">${esc(x[0])} ${signed(x[1])}</button>`).join(" ")+`</p>`}
+ return h+`<small>Click a group to look inside it. This shows where and how sales changed. Outside causes such as stock, competitors or marketing are not in the data.</small>`}
+function render(){
+ $("tabs").innerHTML=TABS.map((t,i)=>`<button data-t="${i}" class="${i==tab?"on":""}">${t}</button>`).join(" ");
+ $("path").innerHTML=[["All data"],...path].map((p,i)=>`<button data-c="${i}">${esc(p[1]??p[0])}</button>`).join(" › ");
+ const T=D.total;if(!T.items){$("kpi").innerHTML="";$("view").innerHTML="Waiting for data. Run the producer.";return}
+ $("kpi").innerHTML=[["Orders",num(T.orders)],["Net sales",num(T.sales)],["Benefit",num(T.benefit)],["Late share (items)",pct(T.late/T.items)]].map(k=>`<span class="k">${k[0]}<b>${k[1]}</b></span>`).join("");
+ if(!free().includes(pick))pick=free()[0];
+ const why=driver(),sel=`<p>Break down by ${free().map(d=>`<button data-p="${d}" class="${d==pick?"on":""}">${d}</button>`).join(" ")}</p>`;
+ let h="";
+ if(tab==0){h=explain()+months();const m=[...D.month].sort((a,b)=>a.name.localeCompare(b.name)),max=Math.max(...m.map(r=>r.sales))||1;
+  h+=`<h3>What happened: monthly net sales</h3><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polyline fill="none" stroke="#2563eb" stroke-width="2" vector-effect="non-scaling-stroke" points="${m.map((r,i)=>`${100*i/(m.length-1||1)},${40-38*r.sales/max}`)}"/></svg><small>${m[0]?.name} to ${m.at(-1)?.name}</small>`+(pick?sel+bars(pick,r=>r.sales,r=>num(r.sales)):"")}
+ if(tab==1)h=`<h3>Why it happened</h3><div class="note">${why?`Biggest driver: <b>${esc(why.d)} = ${esc(why.r.name)}</b>, ${pct(why.r.late/why.r.items)} late (${num(why.x)} more late items than average). <button data-d="${esc(why.d)}" data-v="${esc(why.r.name)}">Drill into it</button>`:`No further group stands out. The path above is as far as this data can explain.`}</div>`+(pick?sel+bars(pick,r=>r.late/r.items,r=>pct(r.late/r.items)+` of ${num(r.items)}`):"");
+ if(tab==2)h=`<h3>What is likely: model late risk</h3>`+(T.prob==null?"No predictions loaded.":`<p>Average predicted risk here: <b>${pct(T.prob)}</b></p>`+(pick?sel+bars(pick,r=>r.prob||0,r=>r.prob==null?"n/a":pct(r.prob)):""));
+ if(tab==3)h=`<h3>What to do</h3>`+(why?`<div class="note">Start with <b>${esc(why.r.name)}</b> (${esc(why.d)}).</div>`:"")+prescribe();
+ $("view").innerHTML=h}
+async function load(){const n=++busy;try{const r=await fetch("/api?"+new URLSearchParams(path));if(!r.ok)throw Error(await r.text());const j=await r.json();if(n!=busy)return;if(month){const w=await fetch("/api?"+new URLSearchParams([...path,["why",month]]));if(!w.ok)throw Error(await w.text());W=await w.json();if(n!=busy)return}D=j;render();$("time").textContent="Updated "+new Date().toLocaleTimeString()}
+ catch(e){$("time").textContent="Error: "+e.message}}
+function loop(){load().finally(()=>setTimeout(loop,10000))}
+document.onclick=e=>{const t=e.target.closest("[data-t],[data-c],[data-p],[data-d],[data-m]");if(!t||!D)return;const s=t.dataset;
+ if(s.m){month=s.m;load()}else if(s.t){tab=+s.t;render()}else if(s.p){pick=s.p;render()}
+ else{if(s.c)path=path.slice(0,+s.c);else{path.push([s.d,s.v]);pick=null}load()}};
+loop();
+</script>

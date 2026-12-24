@@ -1,0 +1,8 @@
+dataset/raw/
+dataset/cleaned/
+dataset/model/FactOrderItems.csv
+__pycache__/
+*.pyc
+.DS_Store
+.vercel
+node_modules/

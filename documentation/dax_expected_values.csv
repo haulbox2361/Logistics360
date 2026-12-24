@@ -1,0 +1,146 @@
+Context,Measure,Expected
+No filter,Total Orders,65752.0
+No filter,Total Order Items,180519.0
+No filter,Gross Sales,36784734.31
+No filter,Net Sales,33054402.04
+No filter,Total Discount,3730378.4
+No filter,Total Quantity,384079.0
+No filter,Total Benefit,3966902.97
+No filter,Unique Customers,20652.0
+No filter,Number of Products,118.0
+No filter,Average Order Value,502.7133
+No filter,Avg Items per Order,2.7455
+No filter,Avg Discount Rate,0.1017
+No filter,Discount % of Gross Sales,0.1014
+No filter,Benefit per Order,60.3313
+No filter,Benefit to Net Sales Ratio,0.12
+No filter,Loss-Making Items,33784.0
+No filter,Loss-Making Item %,0.1871
+No filter,Late Risk Orders,36048.0
+No filter,Late Risk %,0.5482
+No filter,Not Late-Risk Orders,29704.0
+No filter,Late Risk % (excl. Canceled Shipping),0.5731
+No filter,Avg Shipping Days (Actual),3.5009
+No filter,Avg Scheduled Days,2.9342
+No filter,Avg Delay Days,0.5667
+No filter,Avg Orders per Customer,3.1838
+Market = LATAM,Total Orders,17181.0
+Market = LATAM,Total Order Items,51594.0
+Market = LATAM,Gross Sales,10277612.64
+Market = LATAM,Net Sales,9235761.99
+Market = LATAM,Total Discount,1041863.15
+Market = LATAM,Total Quantity,112942.0
+Market = LATAM,Total Benefit,1123321.61
+Market = LATAM,Unique Customers,9325.0
+Market = LATAM,Number of Products,87.0
+Market = LATAM,Average Order Value,537.5567
+Market = LATAM,Avg Items per Order,3.003
+Market = LATAM,Avg Discount Rate,0.1016
+Market = LATAM,Discount % of Gross Sales,0.1014
+Market = LATAM,Benefit per Order,65.3816
+Market = LATAM,Benefit to Net Sales Ratio,0.1216
+Market = LATAM,Loss-Making Items,9588.0
+Market = LATAM,Loss-Making Item %,0.1858
+Market = LATAM,Late Risk Orders,9339.0
+Market = LATAM,Late Risk %,0.5436
+Market = LATAM,Not Late-Risk Orders,7842.0
+Market = LATAM,Late Risk % (excl. Canceled Shipping),0.569
+Market = LATAM,Avg Shipping Days (Actual),3.5011
+Market = LATAM,Avg Scheduled Days,2.9419
+Market = LATAM,Avg Delay Days,0.5593
+Market = LATAM,Avg Orders per Customer,1.8425
+Order Year = 2016,Total Orders,20859.0
+Order Year = 2016,Total Order Items,62550.0
+Order Year = 2016,Gross Sales,12303817.08
+Order Year = 2016,Net Sales,11055996.64
+Order Year = 2016,Total Discount,1247835.53
+Order Year = 2016,Total Quantity,137352.0
+Order Year = 2016,Total Benefit,1310119.07
+Order Year = 2016,Unique Customers,10222.0
+Order Year = 2016,Number of Products,54.0
+Order Year = 2016,Average Order Value,530.0348
+Order Year = 2016,Avg Items per Order,2.9987
+Order Year = 2016,Avg Discount Rate,0.1017
+Order Year = 2016,Discount % of Gross Sales,0.1014
+Order Year = 2016,Benefit per Order,62.8083
+Order Year = 2016,Benefit to Net Sales Ratio,0.1185
+Order Year = 2016,Loss-Making Items,11808.0
+Order Year = 2016,Loss-Making Item %,0.1888
+Order Year = 2016,Late Risk Orders,11497.0
+Order Year = 2016,Late Risk %,0.5512
+Order Year = 2016,Not Late-Risk Orders,9362.0
+Order Year = 2016,Late Risk % (excl. Canceled Shipping),0.5761
+Order Year = 2016,Avg Shipping Days (Actual),3.5009
+Order Year = 2016,Avg Scheduled Days,2.9298
+Order Year = 2016,Avg Delay Days,0.5711
+Order Year = 2016,Avg Orders per Customer,2.0406
+Shipping Mode = First Class,Total Orders,10079.0
+Shipping Mode = First Class,Total Order Items,27814.0
+Shipping Mode = First Class,Gross Sales,5674369.65
+Shipping Mode = First Class,Net Sales,5100451.02
+Shipping Mode = First Class,Total Discount,573925.21
+Shipping Mode = First Class,Total Quantity,59286.0
+Shipping Mode = First Class,Total Benefit,643121.92
+Shipping Mode = First Class,Unique Customers,7594.0
+Shipping Mode = First Class,Number of Products,118.0
+Shipping Mode = First Class,Average Order Value,506.0473
+Shipping Mode = First Class,Avg Items per Order,2.7596
+Shipping Mode = First Class,Avg Discount Rate,0.101
+Shipping Mode = First Class,Discount % of Gross Sales,0.1011
+Shipping Mode = First Class,Benefit per Order,63.8081
+Shipping Mode = First Class,Benefit to Net Sales Ratio,0.1261
+Shipping Mode = First Class,Loss-Making Items,5102.0
+Shipping Mode = First Class,Loss-Making Item %,0.1834
+Shipping Mode = First Class,Late Risk Orders,9602.0
+Shipping Mode = First Class,Late Risk %,0.9527
+Shipping Mode = First Class,Not Late-Risk Orders,477.0
+Shipping Mode = First Class,Late Risk % (excl. Canceled Shipping),1.0
+Shipping Mode = First Class,Avg Shipping Days (Actual),2.0
+Shipping Mode = First Class,Avg Scheduled Days,1.0
+Shipping Mode = First Class,Avg Delay Days,1.0
+Shipping Mode = First Class,Avg Orders per Customer,1.3272
+Market = Europe AND Order Year = 2017,Total Orders,8972.0
+Market = Europe AND Order Year = 2017,Total Order Items,21466.0
+Market = Europe AND Order Year = 2017,Gross Sales,5197667.93
+Market = Europe AND Order Year = 2017,Net Sales,4670280.68
+Market = Europe AND Order Year = 2017,Total Discount,527392.59
+Market = Europe AND Order Year = 2017,Total Quantity,41593.0
+Market = Europe AND Order Year = 2017,Total Benefit,554902.25
+Market = Europe AND Order Year = 2017,Unique Customers,7635.0
+Market = Europe AND Order Year = 2017,Number of Products,86.0
+Market = Europe AND Order Year = 2017,Average Order Value,520.5395
+Market = Europe AND Order Year = 2017,Avg Items per Order,2.3926
+Market = Europe AND Order Year = 2017,Avg Discount Rate,0.1017
+Market = Europe AND Order Year = 2017,Discount % of Gross Sales,0.1015
+Market = Europe AND Order Year = 2017,Benefit per Order,61.8482
+Market = Europe AND Order Year = 2017,Benefit to Net Sales Ratio,0.1188
+Market = Europe AND Order Year = 2017,Loss-Making Items,3999.0
+Market = Europe AND Order Year = 2017,Loss-Making Item %,0.1863
+Market = Europe AND Order Year = 2017,Late Risk Orders,4918.0
+Market = Europe AND Order Year = 2017,Late Risk %,0.5481
+Market = Europe AND Order Year = 2017,Not Late-Risk Orders,4054.0
+Market = Europe AND Order Year = 2017,Late Risk % (excl. Canceled Shipping),0.5737
+Market = Europe AND Order Year = 2017,Avg Shipping Days (Actual),3.4969
+Market = Europe AND Order Year = 2017,Avg Scheduled Days,2.9297
+Market = Europe AND Order Year = 2017,Avg Delay Days,0.5672
+Market = Europe AND Order Year = 2017,Avg Orders per Customer,1.1751
+Time/Rank,Net Sales Dec 2016,932112.88
+Time/Rank,Net Sales Nov 2016 (=Previous Month for Dec 2016),941197.35
+Time/Rank,MoM Growth Dec 2016,-0.0097
+Time/Rank,Net Sales 2015,11089543.43
+Time/Rank,Net Sales 2016,11055996.64
+Time/Rank,YoY Growth 2016,-0.003
+Time/Rank,Net Sales Previous Month for Jan 2015,BLANK
+Time/Rank,Top Market,Europe
+Time/Rank,Top Market Net Sales,9769198.23
+Time/Rank,Top Region,Western Europe
+Time/Rank,Top Region Sales,5296002.84
+Time/Rank,Top Country,United States
+Time/Rank,Top Product,Field & Stream Sportsman 16 Gun Fire Safe
+Time/Rank,Top Product Sales,6226935.12
+Time/Rank,Orders Shipped in 2018 (ship-date relationship),2369.0
+Time/Rank,Customers in band '1 order',8884.0
+Time/Rank,Customers in band '2-3 orders',3351.0
+Time/Rank,Customers in band '4-5 orders',4496.0
+Time/Rank,Customers in band '6-10 orders',3805.0
+Time/Rank,Customers in band '11+ orders',116.0

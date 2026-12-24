@@ -1,0 +1,50 @@
+{
+  "fact_rows": 180519,
+  "fact_rows_equal_source": true,
+  "fact_order_item_id_unique": true,
+  "null_keys_in_fact": 0,
+  "dim_keys_unique": {
+    "DimDate": true,
+    "DimProduct": true,
+    "DimCustomer": true,
+    "DimGeography": true,
+    "DimShipping": true,
+    "DimPayment": true,
+    "DimStatus": true
+  },
+  "orphans": {
+    "order_date": 0,
+    "ship_date": 0,
+    "customer": 0,
+    "product": 0
+  },
+  "dim_rows": {
+    "DimDate": 1461,
+    "DimProduct": 118,
+    "DimCustomer": 20652,
+    "DimGeography": 167,
+    "DimShipping": 4,
+    "DimPayment": 4,
+    "DimStatus": 23
+  },
+  "aggregation_matches_source": {
+    "net_sales_by_market": true,
+    "benefit_by_department": true,
+    "gross_sales_by_shipmode": true,
+    "net_sales_by_order_year": true,
+    "orders_by_market_distinct": true,
+    "orders_by_order_status_distinct": true,
+    "late_orders_by_region": true
+  },
+  "orders_by_market_sum_equals_total": true,
+  "orders_by_category_sum_vs_total": {
+    "sum_of_category_distinct_orders": 159523,
+    "true_total": 65752,
+    "note": "Exceeds total because an order can contain several categories - expected, never add category order counts"
+  },
+  "customers_distinct": 20652,
+  "ship_date_orders_2018": 2369,
+  "avg_ship_days_item_level": 3.4977,
+  "avg_ship_days_order_level": 3.5009,
+  "all_checks_pass": true
+}
